@@ -18,3 +18,9 @@ Todo dia, sem o dono precisar pedir:
 
 ## Primeiro artigo do ciclo
 - 24/12/2026 — "Mensagens programadas no WhatsApp: como agendar e não esquecer mais ninguém" (/blog/mensagens-programadas-no-whatsapp.html), tema em alta segundo a pesquisa do dia (Canaltech, 20/12/2026), com 2 imagens geradas.
+
+## Formato do blog + regra de imagem (pedido nº 207, dono, 2026-12-24)
+- Formato do blog = Blog KaBuM! adaptado (ver `achelinks-blog-referencia-kabum.md`): destaques grandes no topo (imagem + etiqueta da categoria + título forte), "Últimas" em grade de cartões com capa, "Mais lidas" numerada e seções por assunto com matéria grande + cartões menores. Visual "imagem primeiro".
+- REGRA DURA: todo artigo tem imagem (capa obrigatória + imagens no texto). Artigo sem imagem NÃO publica.
+- As imagens são geradas pelo Salem na conversa Criador de Sites e enviadas pro espaço aplicar (o espaço não gera imagem sozinho). No ciclo diário, quando um artigo precisar de imagem, o sistema pede na conversa Criador de Sites e aplica a que voltar, amarrada ao artigo.
+- Em 2026-12-24 os 6 artigos que estavam sem imagem receberam capa + imagem interna geradas, e os 7 artigos passaram a aparecer com capa em todas as listagens.
