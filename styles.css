@@ -3,10 +3,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{overflow-x:clip;max-width:100%}
 body{margin:0;background:#f6fbf7;color:#17301f;font-family:Arial,Helvetica,sans-serif}
 img,video,svg{max-width:100%;height:auto}
-header{background:#25D366;color:#fff;padding:16px 16px 14px;text-align:center}
-header>a{color:#fff;text-decoration:none;font-size:clamp(22px,5vw,26px);font-weight:800;display:inline-block;line-height:1.15}
-nav{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
-nav a{color:#eafff2;text-decoration:none;font-weight:700;font-size:15px;padding:6px 8px;border-radius:999px;white-space:nowrap}
+/* Cabeçalho do site (pedido 221): marca AcheLinks, navegação e ação principal */
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e2ece4;box-shadow:0 2px 12px rgba(23,48,31,.07)}
+.header-inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-icon{width:44px;height:44px;flex:0 0 auto;display:block}
+.brand-icon svg{width:100%;height:100%;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-name{font-size:26px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.brand-ache{color:#17301f}
+.brand-links{color:#1aa64b}
+.brand-tag{font-size:11.5px;color:#66776c;font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.main-nav a{color:#33503e;text-decoration:none;font-weight:700;font-size:15px;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e8f7ee;color:#128C4A}
+.main-nav .nav-cta{background:#25D366;color:#fff;padding:9px 14px;margin-left:6px;box-shadow:0 3px 10px rgba(37,211,102,.35)}
+.main-nav .nav-cta:hover,.main-nav .nav-cta:focus-visible{background:#128C4A;color:#fff}
 .wrap{max-width:960px;margin:0 auto;padding:24px 16px 40px;width:100%}
 .hero{text-align:center;padding:24px 0 8px}
 .hero h1{font-size:clamp(26px,6vw,32px);margin:0 0 10px;line-height:1.2}
@@ -74,8 +86,14 @@ footer{text-align:center;color:#66776c;padding:22px 16px;border-top:1px solid #e
 .wrap{padding:18px 14px 32px}
 }
 @media(max-width:560px){
-header{padding:14px 10px 12px}
-nav a{font-size:13.5px;padding:5px 6px}
+.header-inner{padding:8px 10px;flex-wrap:wrap}
+.brand-icon{width:38px;height:38px}
+.brand-name{font-size:22px}
+.brand-tag{font-size:10px}
+.main-nav{flex-wrap:nowrap;justify-content:flex-start;width:100%;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{font-size:13.5px;padding:6px 8px}
+.main-nav .nav-cta{margin-left:2px;padding:7px 11px}
 .hero{padding:16px 0 4px}
 .hero-side,.secao-side{grid-template-columns:1fr}
 .grid,.kgrid{grid-template-columns:1fr}
@@ -97,7 +115,9 @@ h2.sec{margin:28px 0 12px}
 footer{padding:18px 12px}
 }
 @media(max-width:380px){
-nav a{font-size:12.5px;padding:4px 5px}
+.main-nav a{font-size:12.5px;padding:5px 6px}
+.brand-name{font-size:20px}
+.brand-icon{width:34px;height:34px}
 .wrap{padding-left:12px;padding-right:12px}
 .cover{height:84px}
 .hero-main .kmedia img,.kcard .kmedia img{max-height:180px}
