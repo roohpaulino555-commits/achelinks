@@ -16,6 +16,13 @@ Todo dia, sem o dono precisar pedir:
 - ads.txt da raiz: não mexer.
 - Publicação pelo caminho combinado: código no GitHub roohpaulino555-commits/achelinks + hospedagem na Hostinger (Gerenciador de Arquivos).
 
+## Reforço do pedido nº 234 (dono, 2026-12-24 19:18) — "é muito importante"
+- Atualização DIÁRIA e 100% AUTOMÁTICA, sempre com as MAIORES novidades do momento no assunto ativo (por enquanto só WhatsApp). Nenhum passo manual: pesquisar, escrever o artigo completo e útil, gerar/aplicar as imagens (regra do nº 207: imagens geradas na conversa Criador de Sites e aplicadas pelo espaço; artigo sem imagem NÃO publica) e publicar sozinho no mesmo ciclo.
+- Agendamento ativo: ciclo diário automático às 08:00 (America/Fortaleza), job `achelinks-blog-diario` na Central/Muse, com nova tentativa automática em caso de falha.
+- Se um ciclo falhar: a Central tenta de novo e se corrige sozinha (autonomia do nº 154), registrando a falha e a correção no `CICLO-DIARIO-LOG.md`. Só chama o dono no que só ele resolve (ex.: login/captcha, confirmação no aparelho, pagamento).
+- Ao fim de cada ciclo, RELATAR ao dono quantos artigos novos entraram naquele ciclo (número + títulos), no chat principal e na conversa Criador de Sites, e registrar a mesma contagem no `CICLO-DIARIO-LOG.md`.
+- Antes de escrever, conferir os artigos já publicados para nunca repetir tema; se a maior novidade do dia já tiver artigo, o ciclo cobre a maior novidade seguinte ainda não publicada.
+
 ## Primeiro artigo do ciclo
 - 24/12/2026 — "Mensagens programadas no WhatsApp: como agendar e não esquecer mais ninguém" (/blog/mensagens-programadas-no-whatsapp.html), tema em alta segundo a pesquisa do dia (Canaltech, 20/12/2026), com 2 imagens geradas.
 
