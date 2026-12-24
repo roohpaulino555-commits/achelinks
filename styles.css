@@ -2,6 +2,11 @@
    AcheLinks — folha de estilos refeita (pedido 228)
    Desktop: desenhos blog-achelinks-inicial/artigo-mockup-v1
    Celular: tela cheia — blog-achelinks-inicial-mobile-tela-mockup-v2
+   Artigo no celular: blog-achelinks-artigo-mobile-tela-mockup-v2
+   (referência mobile oficial do artigo — pedido 229, aprovada pelo
+   dono em 2026-12-24 18:36: cabeçalho, caminho Início › assunto,
+   etiqueta, título grande, subtítulo, autor/data/compartilhar,
+   capa larga e o texto começando embaixo)
    (cartões largos de ponta a ponta, sem sobras laterais)
    ============================================================ */
 *{box-sizing:border-box}
@@ -233,13 +238,19 @@ h2.sec.under,.sec-row .sec{border-bottom:3px solid #2563eb;display:inline-block;
  .sec-row .sec{font-size:26px}
  h2.sec{font-size:24px;margin:26px 0 12px}
  .ver-todos{font-size:14px}
- /* artigo em tela cheia */
- .crumbs{font-size:14px;margin:0 0 14px}
- .article-title{font-size:33px;line-height:1.18}
+ /* artigo em tela cheia — referência oficial pedido 229:
+    blog-achelinks-artigo-mobile-tela-mockup-v2 */
+ .crumbs{font-size:14.5px;margin:0 0 16px}
+ .crumbs>span:nth-of-type(2),.crumbs .crumb-cur{display:none}
+ .crumbs a:last-of-type{color:#2563eb;font-weight:700}
+ .ktag.big{font-size:12.5px;padding:7px 13px;border-radius:8px}
+ .article-title{font-size:36px;line-height:1.16}
  .article-lead{font-size:17px}
- .author-row{gap:8px}
- .share{margin-left:0}
- .article-cover{border-radius:16px;aspect-ratio:4/3}
+ .author-row{gap:8px;border-top:0;border-bottom:0;padding:4px 0;margin-bottom:18px}
+ .author-meta{line-height:1.5}
+ .share{margin-left:auto}
+ .share a{width:38px;height:38px;background:#eef4ff}
+ .article-cover{border-radius:18px;aspect-ratio:4/3}
  .article-img{border-radius:14px}
  .article-body p{font-size:16.5px;line-height:1.72}
  .article-body h2{font-size:23px}
