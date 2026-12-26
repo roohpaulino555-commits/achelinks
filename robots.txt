@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+
+Content-Signal: search=yes, ai-train=no
+
+Sitemap: https://achelinks.com.br/sitemap.xml
