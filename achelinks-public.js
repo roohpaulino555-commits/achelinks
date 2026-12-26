@@ -109,3 +109,61 @@
     load("/data/banners.json").then(function (b) { renderBanners((b || []).filter(function (x) { return x.active !== false; })); });
   });
 })();
+
+/* WebMCP — registro de ferramenta somente leitura (pedido AI-readiness)
+   Registra uma ferramenta segura e somente leitura que lista os artigos do blog
+   presentes na página. Não expõe segredos nem executa ações destrutivas. */
+(function () {
+  function collectArticles() {
+    var out = [];
+    document.querySelectorAll('a[href^="/blog/"]').forEach(function (a) {
+      var h = a.querySelector('h2, h3, strong');
+      var title = h ? h.textContent.trim() : (a.getAttribute('aria-label') || '').trim();
+      var href = a.getAttribute('href') || '';
+      if (title && href && out.indexOf(href) === -1) {
+        out.push(href);
+        // evita duplicar; coleta só título + url
+      }
+    });
+    var seen = {};
+    var list = [];
+    document.querySelectorAll('a[href^="/blog/"]').forEach(function (a) {
+      var h = a.querySelector('h2, h3, strong');
+      var title = h ? h.textContent.trim() : '';
+      var href = a.getAttribute('href') || '';
+      if (!title || !href || seen[href]) return;
+      seen[href] = 1;
+      list.push({ title: title, url: new URL(href, location.origin).href });
+    });
+    return list;
+  }
+
+  var tool = {
+    name: "achelinks_list_blog_articles",
+    description: "Lista os artigos do blog AcheLinks visíveis na página atual, com título e URL. Somente leitura.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        limit: { type: "integer", description: "Número máximo de artigos a retornar (opcional)." }
+      },
+      additionalProperties: false
+    },
+    execute: function (args) {
+      var list = collectArticles();
+      if (args && typeof args.limit === "number" && args.limit > 0) list = list.slice(0, args.limit);
+      return Promise.resolve({ articles: list, count: list.length });
+    }
+  };
+
+  // Tenta a API experimental WebMCP/navigator.ai quando disponível.
+  try {
+    if (navigator && navigator.ai && typeof navigator.ai.registerTool === "function") {
+      navigator.ai.registerTool(tool);
+    } else if (window.WebMCP && typeof window.WebMCP.registerTool === "function") {
+      window.WebMCP.registerTool(tool);
+    }
+  } catch (e) { /* silencioso: descoberta via global abaixo */ }
+
+  // Descoberta pública para agentes: expõe o descritor da ferramenta.
+  window.__achelinks_webmcp_tools = [tool];
+})();
